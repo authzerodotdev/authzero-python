@@ -1,0 +1,23 @@
+[build-system]
+requires = ["uv_build>=0.12,<1"]
+build-backend = "uv_build"
+
+[project]
+name = "authzero"
+version = "0.1.0"
+description = "Check tokens and webhooks from AuthZero, get tokens for services, and ask for access decisions"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "AuthZero", email = "isroil@authzero.dev" }]
+dependencies = ["cryptography>=50"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://developers.authzero.dev/sdks"
+Repository = "https://github.com/authzerodotdev/authzero-python"

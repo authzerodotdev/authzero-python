@@ -1,0 +1,21 @@
+name: check
+on:
+  push: { branches: [main] }
+  pull_request:
+  schedule: [{ cron: "41 5 * * 1" }]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix: { python: ["3.10", "3.12", "3.14"] }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with: { python-version: "${{ matrix.python }}", enable-cache: false }
+      - run: uv run --locked python -m unittest tests.test_service tests.test_verifier tests.test_webhooks
+      - run: uv build
